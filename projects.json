@@ -27,8 +27,8 @@
       "started": "—",
       "due": "—",
       "updated": "21/12/2026",
-      "warning": "Chưa có giám sát lỗi tự động: nếu bot trả lời sai hoặc ngừng chạy thì chưa có cảnh báo.",
-      "notes": "Bot chạy trên Meta (Messenger), automation bằng n8n, record lưu vào Lark Base, phần logic viết với Claude. Chi tiết hơn sẽ bổ sung sau.",
+      "warning": "Facebook chưa duyệt Advanced Access cho quyền pages_messaging: bot KHÔNG gửi được tin cho khách thật (không phải admin/tester) ở toàn bộ hơn 100 cửa hàng cho tới khi App Review xong — đây là rủi ro nghiêm trọng nhất hiện tại. Ngoài ra vẫn chưa có giám sát lỗi tự động khi bot trả lời sai hoặc ngừng chạy.",
+      "notes": "Bot chạy trên Meta (Messenger), automation bằng n8n, record lưu vào Lark Base, phần logic viết với Claude. Chi tiết hơn sẽ bổ sung sau. Cập nhật 21/12: đã soát lại toàn bộ cửa hàng trong Business Portfolio (102 page), chuyển phần lớn từ token Lam/Sếp sang System User, dọn cấu hình rác. Sửa 3 lỗi: thiếu tên khách hàng do race condition khi tạo hội thoại mới (thêm chờ ngắn trước khi lấy tên); tin báo Zalo/Lark nhóm Phản ánh lấy nhầm từ khóa kích hoạt thay vì nội dung thật khách nhắn (đã ưu tiên lấy tin nhắn sau); bot bắt nhầm từ khóa Đặt hàng/Menu khi đang xử lý Phản ánh (đã sửa để giữ nguyên Phản ánh). Còn 6 cửa hàng chưa gửi được qua hệ thống chung: Lan Chi & Danko City Thái Nguyên đã chuyển tạm sang token cá nhân (cần theo dõi hạn token ~60-90 ngày); Hồ Xuân Hương Sầm Sơn thiếu quyền admin; Go Thăng Long, An Dương & Vũ Yên Hải Phòng không còn quản lý nên tạm bỏ qua. Nút thắt lớn nhất vẫn là Meta App Review (pages_messaging Advanced Access) — còn thiếu video screencast để nộp.",
       "agents": [
         {
           "name": "Giám sát hội thoại",
@@ -44,6 +44,16 @@
           "name": "Kiểm tra câu trả lời mẫu",
           "state": "sug",
           "desc": "Lấy ngẫu nhiên 20 hội thoại/tuần để rà xem bot trả lời có đúng chính sách không."
+        },
+        {
+          "name": "Theo dõi trạng thái App Review",
+          "state": "sug",
+          "desc": "Kiểm tra định kỳ trạng thái duyệt pages_messaging Advanced Access trên Meta for Developers, báo ngay khi được duyệt hoặc bị từ chối."
+        },
+        {
+          "name": "Rà soát quyền cửa hàng mới",
+          "state": "sug",
+          "desc": "Khi có cửa hàng Bingxue mới, tự kiểm tra đã được thêm vào Business Portfolio và cấp quyền System User chưa, báo nếu thiếu."
         }
       ]
     },
@@ -136,6 +146,14 @@
       "p": "bot",
       "type": "Lỗi",
       "level": "Cao",
+      "title": "Hoàn tất Meta App Review cho pages_messaging (Advanced Access)",
+      "detail": "Thiếu Advanced Access nên bot không gửi được tin cho khách thật (không phải admin/tester) ở toàn bộ cửa hàng — ảnh hưởng mọi cửa hàng, không chỉ cửa hàng cụ thể. Cần quay video screencast minh hoạ use-case rồi nộp lại App Review.",
+      "due": "—"
+    },
+    {
+      "p": "bot",
+      "type": "Lỗi",
+      "level": "Cao",
       "title": "Thêm giám sát lỗi cho bot 100 cửa hàng",
       "detail": "Hiện không có cảnh báo khi bot trả lời sai hoặc dừng. Cần log lỗi + ngưỡng báo động (ví dụ >5% tin nhắn không trả lời được trong 1 giờ).",
       "due": "28/12/2026"
@@ -174,6 +192,16 @@
     }
   ],
   "changelog": [
+    {
+      "date": "21/12/2026",
+      "p": "bot",
+      "text": "Chuyển phần lớn cửa hàng sang System User, dọn cấu hình rác; sửa 3 lỗi (thiếu tên khách, báo Zalo nhầm nội dung Phản ánh, bot bắt nhầm Đặt hàng/Menu khi đang Phản ánh)."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "bot",
+      "text": "Lan Chi & Danko City Thái Nguyên chuyển sang token cá nhân tạm thời; xác nhận nút thắt chính vẫn là Facebook chưa duyệt Advanced Access cho pages_messaging."
+    },
     {
       "date": "21/12/2026",
       "p": "tax",
