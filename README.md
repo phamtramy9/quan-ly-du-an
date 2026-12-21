@@ -2,7 +2,7 @@
 
 Web quản lý 3 dự án cá nhân. Không backend, không build tool — chỉ HTML + JSON.
 
-Mở: `https://<username>.github.io/quan-ly-du-an/`
+Mở: https://phamtramy9.github.io/quan-ly-du-an/
 
 ## Nội dung
 
