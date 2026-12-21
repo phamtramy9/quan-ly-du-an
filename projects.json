@@ -16,7 +16,12 @@
       "progress": 100,
       "goal": "Tự động quản lý và trả lời tin nhắn cho 100 cửa hàng Bingxue, giảm thời gian phản hồi khách và giảm việc thủ công cho cửa hàng.",
       "phase": "Đã xong phần xây dựng, đang chạy thật trên 100 cửa hàng",
-      "tools": ["Claude", "n8n", "Meta", "Lark Base"],
+      "tools": [
+        "Claude",
+        "n8n",
+        "Meta",
+        "Lark Base"
+      ],
       "owner": "Bingxue (100 cửa hàng)",
       "priority": "Trung bình",
       "started": "—",
@@ -25,9 +30,21 @@
       "warning": "Chưa có giám sát lỗi tự động: nếu bot trả lời sai hoặc ngừng chạy thì chưa có cảnh báo.",
       "notes": "Bot chạy trên Meta (Messenger), automation bằng n8n, record lưu vào Lark Base, phần logic viết với Claude. Chi tiết hơn sẽ bổ sung sau.",
       "agents": [
-        { "name": "Giám sát hội thoại", "state": "sug", "desc": "Theo dõi log n8n: workflow lỗi, tin nhắn không trả lời được, tỷ lệ phải chuyển người thật, cửa hàng im lặng bất thường." },
-        { "name": "Báo cáo tuần", "state": "sug", "desc": "Tổng hợp số tin đã xử lý, thời gian phản hồi trung bình, top cửa hàng có vấn đề — gửi mỗi sáng thứ Hai." },
-        { "name": "Kiểm tra câu trả lời mẫu", "state": "sug", "desc": "Lấy ngẫu nhiên 20 hội thoại/tuần để rà xem bot trả lời có đúng chính sách không." }
+        {
+          "name": "Giám sát hội thoại",
+          "state": "sug",
+          "desc": "Theo dõi log n8n: workflow lỗi, tin nhắn không trả lời được, tỷ lệ phải chuyển người thật, cửa hàng im lặng bất thường."
+        },
+        {
+          "name": "Báo cáo tuần",
+          "state": "sug",
+          "desc": "Tổng hợp số tin đã xử lý, thời gian phản hồi trung bình, top cửa hàng có vấn đề — gửi mỗi sáng thứ Hai."
+        },
+        {
+          "name": "Kiểm tra câu trả lời mẫu",
+          "state": "sug",
+          "desc": "Lấy ngẫu nhiên 20 hội thoại/tuần để rà xem bot trả lời có đúng chính sách không."
+        }
       ]
     },
     {
@@ -39,19 +56,33 @@
       "statusKey": "run",
       "progress": 90,
       "goal": "Skill tra cứu văn bản pháp luật thuế Việt Nam, đã đóng gói và gửi cho nhân viên công ty sử dụng.",
-      "phase": "Đã bàn giao cho nhân viên, đang chờ phản hồi và chỉnh sửa",
-      "tools": ["Dola"],
+      "phase": "Đã gửi pilot cho nhóm Kế toán, đang chờ phản hồi và chỉnh sửa",
+      "tools": [
+        "Dola"
+      ],
       "owner": "Nhân viên công ty (người dùng skill)",
       "priority": "Cao",
       "started": "—",
       "due": "—",
       "updated": "21/12/2026",
-      "warning": "Chưa có kênh thu phản hồi từ nhân viên, và chưa có lịch rà soát văn bản luật mới — skill có thể lỗi thời mà không biết.",
-      "notes": "Chỉ làm việc trên Dola, không dùng nền tảng khác. Đang chờ phản hồi thực tế sau 1 tuần sử dụng để chốt phiên bản.",
+      "warning": "Chưa tạo nhóm chat Lark để Kế toán báo lỗi, và chưa có lịch rà soát văn bản luật mới — skill có thể lỗi thời mà không biết.",
+      "notes": "Chỉ làm việc trên Dola, không dùng nền tảng khác. Đã gửi pilot cho nhóm Kế toán; kênh báo lỗi đã chọn là nhóm chat Lark (chưa tạo). Đang chờ phản hồi thực tế sau 1 tuần sử dụng để chốt phiên bản.",
       "agents": [
-        { "name": "Rà soát văn bản mới", "state": "sug", "desc": "Quét công báo, thông tư, nghị định mới mỗi tuần; gắn nhãn phần nào trong skill cần cập nhật." },
-        { "name": "Trợ lý hỏi đáp nội bộ", "state": "on", "desc": "Chính skill tra cứu thuế đang chạy cho nhân viên — hỏi đáp theo văn bản đã nạp." },
-        { "name": "Thu phản hồi người dùng", "state": "sug", "desc": "Gửi form 3 câu mỗi 2 tuần, tổng hợp câu hỏi nào bị trả lời kém để bổ sung." }
+        {
+          "name": "Rà soát văn bản mới",
+          "state": "sug",
+          "desc": "Quét công báo, thông tư, nghị định mới mỗi tuần; gắn nhãn phần nào trong skill cần cập nhật."
+        },
+        {
+          "name": "Trợ lý hỏi đáp nội bộ",
+          "state": "on",
+          "desc": "Chính skill tra cứu thuế đang chạy cho nhân viên — hỏi đáp theo văn bản đã nạp."
+        },
+        {
+          "name": "Thu phản hồi người dùng",
+          "state": "sug",
+          "desc": "Gửi form 3 câu mỗi 2 tuần, tổng hợp câu hỏi nào bị trả lời kém để bổ sung."
+        }
       ]
     },
     {
@@ -64,7 +95,11 @@
       "progress": 60,
       "goal": "Cập nhật số liệu video đối thủ 4 lần/ngày, quét chương trình khuyến mãi mỗi sáng, và tìm trend/ý tưởng nội dung cho kênh Bingxue.",
       "phase": "Chạy ổn định phần số liệu video; phần trend/ý tưởng còn đang thử và bị trả lại nhiều lần",
-      "tools": ["Dola", "Lark Base", "TikTok"],
+      "tools": [
+        "Dola",
+        "Lark Base",
+        "TikTok"
+      ],
       "owner": "Bingxue marketing",
       "priority": "Cao",
       "started": "—",
@@ -73,24 +108,96 @@
       "warning": "3 điểm: (1) bảng Trend mới có 1 dòng, chưa có quy trình duyệt; (2) lịch chạy chưa có bước quét trend/meme; (3) Threads bị chặn đăng nhập nên không quét được.",
       "notes": "Đã sửa 21/12: dòng Yi He Tang trước đó lấy sai tài khoản cửa hàng, đã thay bằng video chính chủ.",
       "agents": [
-        { "name": "Quét trend 72 giờ", "state": "sug", "desc": "Chỉ báo cái mới xuất hiện trong 72 giờ, kèm tỷ lệ share và tốc độ view/giờ để bạn quyết nhanh." },
-        { "name": "Kiểm tra dữ liệu bảng", "state": "sug", "desc": "Phát hiện dòng thiếu số liệu, video sai tài khoản, link chết — đúng loại lỗi đã gặp với Yi He Tang." },
-        { "name": "Viết kịch bản 15 giây", "state": "sug", "desc": "Từ ý tưởng đã duyệt, viết thoại + khung hình + caption, không sao chép lời thoại của đối thủ." },
-        { "name": "Theo dõi video đang lên", "state": "sug", "desc": "Ghi lại view/share của vài video mỗi 5 giờ để kiểm chứng dự đoán nào đúng." }
+        {
+          "name": "Quét trend 72 giờ",
+          "state": "sug",
+          "desc": "Chỉ báo cái mới xuất hiện trong 72 giờ, kèm tỷ lệ share và tốc độ view/giờ để bạn quyết nhanh."
+        },
+        {
+          "name": "Kiểm tra dữ liệu bảng",
+          "state": "sug",
+          "desc": "Phát hiện dòng thiếu số liệu, video sai tài khoản, link chết — đúng loại lỗi đã gặp với Yi He Tang."
+        },
+        {
+          "name": "Viết kịch bản 15 giây",
+          "state": "sug",
+          "desc": "Từ ý tưởng đã duyệt, viết thoại + khung hình + caption, không sao chép lời thoại của đối thủ."
+        },
+        {
+          "name": "Theo dõi video đang lên",
+          "state": "sug",
+          "desc": "Ghi lại view/share của vài video mỗi 5 giờ để kiểm chứng dự đoán nào đúng."
+        }
       ]
     }
   ],
   "tasks": [
-    { "p": "bot", "type": "Lỗi", "level": "Cao", "title": "Thêm giám sát lỗi cho bot 100 cửa hàng", "detail": "Hiện không có cảnh báo khi bot trả lời sai hoặc dừng. Cần log lỗi + ngưỡng báo động (ví dụ >5% tin nhắn không trả lời được trong 1 giờ).", "due": "28/12/2026" },
-    { "p": "tax", "type": "Nhắc hạn", "level": "Trung bình", "title": "Thu phản hồi nhân viên sau 1 tuần dùng skill thuế", "detail": "Form 3 câu: trả lời có đúng không, có dễ dùng không, cần thêm gì.", "due": "29/12/2026" },
-    { "p": "tax", "type": "Rủi ro", "level": "Cao", "title": "Lên lịch rà soát văn bản thuế mới", "detail": "Văn bản luật đổi thì skill trả lời sai mà không ai biết. Đề xuất agent rà soát hàng tuần.", "due": "—" },
-    { "p": "mkt", "type": "Cần quyết định", "level": "Cao", "title": "Chốt tiêu chí “trend chuẩn” và quy trình duyệt", "detail": "Đã qua nhiều vòng đề xuất nhưng chưa chốt định nghĩa — cần bạn chọn 1 định nghĩa để các lượt sau không lệch.", "due": "—" },
-    { "p": "mkt", "type": "Cần quyết định", "level": "Trung bình", "title": "Thêm bước quét trend/meme vào lịch chạy 9:00", "detail": "Hiện lịch chỉ làm chương trình + video, phần ý tưởng vẫn làm thủ công.", "due": "—" }
+    {
+      "p": "bot",
+      "type": "Lỗi",
+      "level": "Cao",
+      "title": "Thêm giám sát lỗi cho bot 100 cửa hàng",
+      "detail": "Hiện không có cảnh báo khi bot trả lời sai hoặc dừng. Cần log lỗi + ngưỡng báo động (ví dụ >5% tin nhắn không trả lời được trong 1 giờ).",
+      "due": "28/12/2026"
+    },
+    {
+      "p": "tax",
+      "type": "Nhắc hạn",
+      "level": "Trung bình",
+      "title": "Thu phản hồi nhân viên sau 1 tuần dùng skill thuế",
+      "detail": "Kênh đã chọn: nhóm chat Lark của Kế toán (chưa tạo). Tạo nhóm và ghim mẫu báo lỗi trước khi thu phản hồi: trả lời có đúng không, có dễ dùng không, cần thêm gì.",
+      "due": "29/12/2026"
+    },
+    {
+      "p": "tax",
+      "type": "Rủi ro",
+      "level": "Cao",
+      "title": "Lên lịch rà soát văn bản thuế mới",
+      "detail": "Văn bản luật đổi thì skill trả lời sai mà không ai biết. Đề xuất agent rà soát hàng tuần.",
+      "due": "—"
+    },
+    {
+      "p": "mkt",
+      "type": "Cần quyết định",
+      "level": "Cao",
+      "title": "Chốt tiêu chí “trend chuẩn” và quy trình duyệt",
+      "detail": "Đã qua nhiều vòng đề xuất nhưng chưa chốt định nghĩa — cần bạn chọn 1 định nghĩa để các lượt sau không lệch.",
+      "due": "—"
+    },
+    {
+      "p": "mkt",
+      "type": "Cần quyết định",
+      "level": "Trung bình",
+      "title": "Thêm bước quét trend/meme vào lịch chạy 9:00",
+      "detail": "Hiện lịch chỉ làm chương trình + video, phần ý tưởng vẫn làm thủ công.",
+      "due": "—"
+    }
   ],
   "changelog": [
-    { "date": "21/12/2026", "p": "bot", "text": "Chốt tools: Claude · n8n · Meta · Lark Base." },
-    { "date": "21/12/2026", "p": "tax", "text": "Chốt tools còn Dola; bỏ Lark vì chỉ làm trên Dola." },
-    { "date": "21/12/2026", "p": "mkt", "text": "Sửa dòng Yi He Tang: thay video tài khoản cửa hàng bằng video chính chủ @yihetangvietnam." },
-    { "date": "21/12/2026", "p": "all", "text": "Tạo Project Hub: 3 dự án, 5 việc cần chú ý, tách dữ liệu ra projects.json để Claude đọc và cập nhật." }
+    {
+      "date": "21/12/2026",
+      "p": "tax",
+      "text": "Cập nhật: đã gửi pilot cho nhóm Kế toán; kênh báo lỗi chọn nhóm chat Lark, chưa tạo."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "bot",
+      "text": "Chốt tools: Claude · n8n · Meta · Lark Base."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "tax",
+      "text": "Chốt tools còn Dola; bỏ Lark vì chỉ làm trên Dola."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "mkt",
+      "text": "Sửa dòng Yi He Tang: thay video tài khoản cửa hàng bằng video chính chủ @yihetangvietnam."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "all",
+      "text": "Tạo Project Hub: 3 dự án, 5 việc cần chú ý, tách dữ liệu ra projects.json để Claude đọc và cập nhật."
+    }
   ]
 }
