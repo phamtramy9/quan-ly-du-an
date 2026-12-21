@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Hub — Phạm Trà My</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1115; --bg2:#12151b; --card:#161a21; --card2:#1a1f28; --line:#242b36;
+  --txt:#e8eef7; --muted:#9dabbe; --dim:#6d7a8c;
+  --accent:#ff7a45; --accent2:#ffb27a; --green:#3ecf8e; --blue:#5aa9ff; --yellow:#ffc857; --purple:#b58cff; --red:#ff5f6d;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1100px 600px at 15% -10%,#1b2028 0%,transparent 60%),var(--bg);
+  color:var(--txt);font-family:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.5;padding-bottom:40px;
+}
+a{color:var(--accent2);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 22px 0}
+
+/* ---------- header / tabs ---------- */
+header{position:sticky;top:0;z-index:50;background:rgba(15,17,21,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navinner{max-width:1180px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px;color:var(--txt);font-weight:700;font-size:14.5px;letter-spacing:.2px;flex:0 0 auto}
+.dotlogo{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),#ff4d6d);display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+nav.links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 320px;-ms-overflow-style:none}
+nav.links::-webkit-scrollbar{display:none}
+.tab{
+  appearance:none;border:1px solid transparent;background:transparent;color:var(--muted);
+  font:600 13px/1 "Be Vietnam Pro",sans-serif;padding:9px 13px;border-radius:9px;cursor:pointer;
+  white-space:nowrap;transition:.15s;flex:0 0 auto;
+}
+.tab:hover{color:var(--txt);background:rgba(255,255,255,.045)}
+.tab.active{color:#12151b;background:var(--accent);border-color:var(--accent);font-weight:700}
+.stamp{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--dim);white-space:nowrap;flex:0 0 auto}
+.live{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(62,207,142,.16)}
+
+/* ---------- page head ---------- */
+.pagehead{margin:22px 0 20px}
+.pagehead h1{font-size:25px;margin:0 0 6px;letter-spacing:-.4px}
+.pagehead p{margin:0;color:var(--muted);font-size:13.5px}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-top:20px;
+  border:1px solid var(--line);background:var(--card);padding:7px 12px;border-radius:8px;cursor:pointer;font-family:inherit}
+.back:hover{color:var(--txt);border-color:#33404f}
+
+/* ---------- error banner ---------- */
+.errbox{border:1px solid rgba(255,95,109,.45);background:rgba(255,95,109,.08);border-radius:12px;padding:13px 15px;margin:16px 0 0}
+.errbox b{color:#ff8b95;font-size:12.5px;display:block;margin-bottom:6px}
+.errbox ul{margin:0;padding-left:18px;font-size:12.5px;color:#ffc9cd;line-height:1.7}
+
+/* ---------- kpi ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 16px;display:flex;flex-direction:column;gap:3px}
+.kpi .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.5px;line-height:1.15}
+.kpi .s{font-size:11.5px;color:var(--muted)}
+
+/* ---------- sections ---------- */
+.sect{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.sect h2{font-size:15px;margin:0;letter-spacing:-.1px}
+.sect .hint{font-size:11.5px;color:var(--dim)}
+
+/* ---------- project cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(305px,1fr));gap:14px;margin-bottom:28px}
+.pcard{display:flex;flex-direction:column;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:15px;
+  padding:18px;cursor:pointer;text-align:left;font-family:inherit;color:inherit;transition:.16s;position:relative;overflow:hidden}
+.pcard:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--tone)}
+.pcard:hover{transform:translateY(-2px);border-color:#33404f;background:var(--card2)}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pc-title{font-size:14px;font-weight:600;line-height:1.4}
+.pill{font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;flex:0 0 auto}
+.pill.done{background:rgba(62,207,142,.14);color:#74e0ae}
+.pill.run{background:rgba(90,169,255,.14);color:#8cc4ff}
+.pill.wait{background:rgba(255,200,87,.14);color:#ffd98a}
+.pill.pause{background:rgba(157,171,190,.14);color:#b8c4d4}
+.pc-goal{font-size:12.5px;color:var(--muted);margin:0;line-height:1.6}
+.pc-prog{display:flex;align-items:center;gap:9px}
+.pc-prog b{font-size:12px;color:var(--accent2);font-weight:700}
+.bar{height:6px;border-radius:99px;background:#20262f;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--tone)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:10.5px;color:#c4d0e0;background:#1e242e;border:1px solid #2a323e;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.flash{display:flex;gap:7px;font-size:11.5px;color:#ffb4b9;background:rgba(255,95,109,.07);border:1px solid rgba(255,95,109,.22);
+  border-radius:9px;padding:8px 10px;line-height:1.55}
+.flash.calm{color:#8ce0b9;background:rgba(62,207,142,.07);border-color:rgba(62,207,142,.22)}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--dim);border-top:1px solid var(--line);padding-top:9px;margin-top:1px}
+.pc-foot .go{color:var(--accent2);font-weight:600}
+
+/* ---------- alerts ---------- */
+.alerts{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.alert{display:grid;grid-template-columns:92px 1fr auto;gap:12px;align-items:start;background:var(--card);
+  border:1px solid var(--line);border-left:3px solid var(--tone);border-radius:10px;padding:11px 14px}
+.alert .tag{font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--tone);padding-top:2px}
+.alert .t{font-size:13px;font-weight:600}
+.alert .d{font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.6}
+.alert .due{font-size:10.5px;color:var(--dim);white-space:nowrap;padding-top:2px}
+
+/* ---------- changelog ---------- */
+.log{display:flex;flex-direction:column;gap:0;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:6px 16px;margin-bottom:26px}
+.log .item{display:grid;grid-template-columns:84px 96px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid #1e242e;font-size:12px}
+.log .item:last-child{border-bottom:0}
+.log .dt{color:var(--dim)}
+.log .pj{color:var(--accent2);font-weight:600}
+.log .tx{color:var(--muted);line-height:1.6}
+
+/* ---------- detail ---------- */
+.dhead{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden}
+.dhead:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--tone)}
+.dhead h1{font-size:21px;margin:0 0 10px;letter-spacing:-.3px}
+.dmeta{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted)}
+.dmeta b{color:var(--txt);font-weight:600}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-bottom:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:16px}
+.panel h3{margin:0 0 8px;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+.panel p{margin:0;font-size:13px;color:#c2ccdb;line-height:1.7}
+.warnbox{background:rgba(255,95,109,.05);border:1px solid rgba(255,95,109,.22);border-radius:13px;padding:16px}
+.warnbox h3{margin:0 0 8px;font-size:11px;color:#ff8b95;text-transform:uppercase;letter-spacing:.7px;font-weight:700}
+.warnbox ul{margin:0;padding-left:16px;font-size:12.5px;color:#ffc9cd;line-height:1.7}
+.tasks{display:flex;flex-direction:column;gap:9px}
+.task{display:flex;gap:10px;font-size:12.5px}
+.task .ic{flex:0 0 auto;font-weight:700;width:14px;text-align:center}
+.task .tt{font-weight:600;color:var(--txt)}
+.task .td{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.55}
+.kv{display:flex;flex-direction:column;gap:7px}
+.kv .row{display:flex;justify-content:space-between;gap:10px;font-size:12px;border-bottom:1px dashed #1e242e;padding-bottom:6px}
+.kv .row:last-child{border-bottom:0;padding-bottom:0}
+.kv .k{color:var(--dim)}
+.kv .v{color:#c8d2e0;text-align:right}
+.agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px}
+.agent{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 16px;display:flex;flex-direction:column;gap:7px}
+.agent .ah{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.agent .an{font-size:13.5px;font-weight:600}
+.st{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+.st.on{background:rgba(62,207,142,.13);color:#74e0ae}
+.st.sug{background:rgba(181,140,255,.13);color:#c9adff}
+.agent p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+/* ---------- how-to block ---------- */
+.howto{background:linear-gradient(180deg,rgba(255,122,69,.07),transparent);border:1px solid rgba(255,122,69,.25);
+  border-radius:14px;padding:17px 18px;margin-bottom:26px}
+.howto h2{margin:0 0 6px;font-size:14px}
+.howto p{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.7}
+.howto ol{margin:0;padding-left:18px;font-size:12.5px;color:#c2ccdb;line-height:1.85}
+.howto code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#1c222b;
+  border:1px solid #2a323e;border-radius:5px;padding:1px 6px;color:var(--accent2)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{appearance:none;font-family:inherit;font-size:12px;font-weight:600;padding:8px 13px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card2);color:#c8d2e0}
+.btn:hover{border-color:#3a4658;color:#fff}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#12151b}
+
+.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:var(--dim);line-height:1.8}
+
+@media (max-width:860px){
+  .wrap{padding:18px 16px 0}
+  .navinner{padding:9px 14px;gap:10px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .grid2{grid-template-columns:1fr}
+  .alert{grid-template-columns:1fr;gap:5px}
+  .log .item{grid-template-columns:76px 1fr;row-gap:2px}
+  .log .tx{grid-column:1/-1}
+  .stamp{width:100%}
+  nav.links{order:3;flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navinner">
+    <div class="brand"><span class="dotlogo">TM</span><span>Project Hub</span></div>
+    <nav class="links" id="navlinks"></nav>
+    <div class="stamp"><span class="live"></span><span id="stampTxt">đang tải…</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<!-- ============================================================
+     DỮ LIỆU — nguồn chuẩn là projects.json
+     Script này được build-and-check.py chèn từ projects.json.
+     Không sửa tay khối JSON bên dưới; sửa projects.json rồi chạy:
+       python3 build-and-check.py --build
+     ============================================================ -->
+<script type="application/json" id="hub-data">
+{
+  "syncedAt": "21/12/2026",
+  "notion": {
+    "projects": "https://app.notion.com/p/43df787fe08981e3a8d9f732e013079c",
+    "tasks": "https://app.notion.com/p/43df787fe089813ca4c3c147adcd81a7",
+    "hub": "https://app.notion.com/p/43df787fe08981e9afa2c045319d6ce3"
+  },
+  "projects": [
+    {
+      "id": "bot",
+      "name": "Bot trả lời tự động — 100 cửa hàng Bingxue",
+      "short": "Bot 100 CH",
+      "tone": "#3ecf8e",
+      "status": "Hoàn thành",
+      "statusKey": "done",
+      "progress": 100,
+      "goal": "Tự động quản lý và trả lời tin nhắn cho 100 cửa hàng Bingxue, giảm thời gian phản hồi khách và giảm việc thủ công cho cửa hàng.",
+      "phase": "Đã xong phần xây dựng, đang chạy thật trên 100 cửa hàng",
+      "tools": [
+        "Claude",
+        "n8n",
+        "Meta",
+        "Lark Base"
+      ],
+      "owner": "Bingxue (100 cửa hàng)",
+      "priority": "Trung bình",
+      "started": "—",
+      "due": "—",
+      "updated": "21/12/2026",
+      "warning": "Chưa có giám sát lỗi tự động: nếu bot trả lời sai hoặc ngừng chạy thì chưa có cảnh báo.",
+      "notes": "Bot chạy trên Meta (Messenger), automation bằng n8n, record lưu vào Lark Base, phần logic viết với Claude. Chi tiết hơn sẽ bổ sung sau.",
+      "agents": [
+        {
+          "name": "Giám sát hội thoại",
+          "state": "sug",
+          "desc": "Theo dõi log n8n: workflow lỗi, tin nhắn không trả lời được, tỷ lệ phải chuyển người thật, cửa hàng im lặng bất thường."
+        },
+        {
+          "name": "Báo cáo tuần",
+          "state": "sug",
+          "desc": "Tổng hợp số tin đã xử lý, thời gian phản hồi trung bình, top cửa hàng có vấn đề — gửi mỗi sáng thứ Hai."
+        },
+        {
+          "name": "Kiểm tra câu trả lời mẫu",
+          "state": "sug",
+          "desc": "Lấy ngẫu nhiên 20 hội thoại/tuần để rà xem bot trả lời có đúng chính sách không."
+        }
+      ]
+    },
+    {
+      "id": "tax",
+      "name": "Skill tra cứu thuế trên Dola",
+      "short": "Skill thuế",
+      "tone": "#5aa9ff",
+      "status": "Đang chạy",
+      "statusKey": "run",
+      "progress": 90,
+      "goal": "Skill tra cứu văn bản pháp luật thuế Việt Nam, đã đóng gói và gửi cho nhân viên công ty sử dụng.",
+      "phase": "Đã bàn giao cho nhân viên, đang chờ phản hồi và chỉnh sửa",
+      "tools": [
+        "Dola"
+      ],
+      "owner": "Nhân viên công ty (người dùng skill)",
+      "priority": "Cao",
+      "started": "—",
+      "due": "—",
+      "updated": "21/12/2026",
+      "warning": "Chưa có kênh thu phản hồi từ nhân viên, và chưa có lịch rà soát văn bản luật mới — skill có thể lỗi thời mà không biết.",
+      "notes": "Chỉ làm việc trên Dola, không dùng nền tảng khác. Đang chờ phản hồi thực tế sau 1 tuần sử dụng để chốt phiên bản.",
+      "agents": [
+        {
+          "name": "Rà soát văn bản mới",
+          "state": "sug",
+          "desc": "Quét công báo, thông tư, nghị định mới mỗi tuần; gắn nhãn phần nào trong skill cần cập nhật."
+        },
+        {
+          "name": "Trợ lý hỏi đáp nội bộ",
+          "state": "on",
+          "desc": "Chính skill tra cứu thuế đang chạy cho nhân viên — hỏi đáp theo văn bản đã nạp."
+        },
+        {
+          "name": "Thu phản hồi người dùng",
+          "state": "sug",
+          "desc": "Gửi form 3 câu mỗi 2 tuần, tổng hợp câu hỏi nào bị trả lời kém để bổ sung."
+        }
+      ]
+    },
+    {
+      "id": "mkt",
+      "name": "Theo dõi video đối thủ + research marketing Bingxue",
+      "short": "Đối thủ + Research",
+      "tone": "#ff7a45",
+      "status": "Đang chạy",
+      "statusKey": "run",
+      "progress": 60,
+      "goal": "Cập nhật số liệu video đối thủ 4 lần/ngày, quét chương trình khuyến mãi mỗi sáng, và tìm trend/ý tưởng nội dung cho kênh Bingxue.",
+      "phase": "Chạy ổn định phần số liệu video; phần trend/ý tưởng còn đang thử và bị trả lại nhiều lần",
+      "tools": [
+        "Dola",
+        "Lark Base",
+        "TikTok"
+      ],
+      "owner": "Bingxue marketing",
+      "priority": "Cao",
+      "started": "—",
+      "due": "—",
+      "updated": "21/12/2026",
+      "warning": "3 điểm: (1) bảng Trend mới có 1 dòng, chưa có quy trình duyệt; (2) lịch chạy chưa có bước quét trend/meme; (3) Threads bị chặn đăng nhập nên không quét được.",
+      "notes": "Đã sửa 21/12: dòng Yi He Tang trước đó lấy sai tài khoản cửa hàng, đã thay bằng video chính chủ.",
+      "agents": [
+        {
+          "name": "Quét trend 72 giờ",
+          "state": "sug",
+          "desc": "Chỉ báo cái mới xuất hiện trong 72 giờ, kèm tỷ lệ share và tốc độ view/giờ để bạn quyết nhanh."
+        },
+        {
+          "name": "Kiểm tra dữ liệu bảng",
+          "state": "sug",
+          "desc": "Phát hiện dòng thiếu số liệu, video sai tài khoản, link chết — đúng loại lỗi đã gặp với Yi He Tang."
+        },
+        {
+          "name": "Viết kịch bản 15 giây",
+          "state": "sug",
+          "desc": "Từ ý tưởng đã duyệt, viết thoại + khung hình + caption, không sao chép lời thoại của đối thủ."
+        },
+        {
+          "name": "Theo dõi video đang lên",
+          "state": "sug",
+          "desc": "Ghi lại view/share của vài video mỗi 5 giờ để kiểm chứng dự đoán nào đúng."
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "p": "bot",
+      "type": "Lỗi",
+      "level": "Cao",
+      "title": "Thêm giám sát lỗi cho bot 100 cửa hàng",
+      "detail": "Hiện không có cảnh báo khi bot trả lời sai hoặc dừng. Cần log lỗi + ngưỡng báo động (ví dụ >5% tin nhắn không trả lời được trong 1 giờ).",
+      "due": "28/12/2026"
+    },
+    {
+      "p": "tax",
+      "type": "Nhắc hạn",
+      "level": "Trung bình",
+      "title": "Thu phản hồi nhân viên sau 1 tuần dùng skill thuế",
+      "detail": "Form 3 câu: trả lời có đúng không, có dễ dùng không, cần thêm gì.",
+      "due": "29/12/2026"
+    },
+    {
+      "p": "tax",
+      "type": "Rủi ro",
+      "level": "Cao",
+      "title": "Lên lịch rà soát văn bản thuế mới",
+      "detail": "Văn bản luật đổi thì skill trả lời sai mà không ai biết. Đề xuất agent rà soát hàng tuần.",
+      "due": "—"
+    },
+    {
+      "p": "mkt",
+      "type": "Cần quyết định",
+      "level": "Cao",
+      "title": "Chốt tiêu chí “trend chuẩn” và quy trình duyệt",
+      "detail": "Đã qua nhiều vòng đề xuất nhưng chưa chốt định nghĩa — cần bạn chọn 1 định nghĩa để các lượt sau không lệch.",
+      "due": "—"
+    },
+    {
+      "p": "mkt",
+      "type": "Cần quyết định",
+      "level": "Trung bình",
+      "title": "Thêm bước quét trend/meme vào lịch chạy 9:00",
+      "detail": "Hiện lịch chỉ làm chương trình + video, phần ý tưởng vẫn làm thủ công.",
+      "due": "—"
+    }
+  ],
+  "changelog": [
+    {
+      "date": "21/12/2026",
+      "p": "bot",
+      "text": "Chốt tools: Claude · n8n · Meta · Lark Base."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "tax",
+      "text": "Chốt tools còn Dola; bỏ Lark vì chỉ làm trên Dola."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "mkt",
+      "text": "Sửa dòng Yi He Tang: thay video tài khoản cửa hàng bằng video chính chủ @yihetangvietnam."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "all",
+      "text": "Tạo Project Hub: 3 dự án, 5 việc cần chú ý, tách dữ liệu ra projects.json để Claude đọc và cập nhật."
+    }
+  ]
+}
+</script>
+
+<script>
+/* ================= helpers ================= */
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TONE = { "Lỗi":"#ff5f6d", "Rủi ro":"#ffc857", "Cần quyết định":"#b58cff", "Nhắc hạn":"#5aa9ff" };
+const STATUS_KEYS = ["done","run","wait","pause"];
+const STATE_KEYS = ["on","sug"];
+
+let DATA = (() => {
+  try { return JSON.parse(document.getElementById("hub-data").textContent); }
+  catch(e){ return { projects: [], tasks: [], changelog: [], syncedAt: "—", notion: {} }; }
+})();
+
+/* ================= validation ================= */
+function validate(d){
+  const p = [];
+  if(!d || !Array.isArray(d.projects) || !d.projects.length) p.push("Không có dự án nào trong dữ liệu.");
+  const ids = new Set();
+  (d.projects || []).forEach((x, i) => {
+    const tag = x && x.id ? x.id : "dự án #" + (i+1);
+    if(!x.id) p.push(tag + ": thiếu id");
+    if(ids.has(x.id)) p.push(tag + ": id bị trùng");
+    ids.add(x.id);
+    ["name","short","goal","phase","status","statusKey","owner","priority","updated"].forEach(k => {
+      if(!x[k]) p.push(tag + ": thiếu " + k);
+    });
+    if(!STATUS_KEYS.includes(x.statusKey)) p.push(tag + ": statusKey phải là " + STATUS_KEYS.join(" / "));
+    if(typeof x.progress !== "number" || x.progress < 0 || x.progress > 100) p.push(tag + ": progress phải là số 0–100");
+    if(!Array.isArray(x.tools) || !x.tools.length) p.push(tag + ": tools phải có ít nhất 1 mục");
+    if(!Array.isArray(x.agents)) p.push(tag + ": agents phải là mảng");
+    (x.agents || []).forEach(a => {
+      if(!a.name || !a.desc) p.push(tag + ": agent thiếu name/desc");
+      if(!STATE_KEYS.includes(a.state)) p.push(tag + ": agent “" + (a.name||"?") + "” state phải là on / sug");
+    });
+  });
+  (d.tasks || []).forEach((t, i) => {
+    const tag = "việc #" + (i+1);
+    if(!ids.has(t.p)) p.push(tag + ": p=\"" + t.p + "\" không khớp dự án nào");
+    if(!TONE[t.type]) p.push(tag + ": type phải là " + Object.keys(TONE).join(" / "));
+    if(!t.title || !t.detail) p.push(tag + ": thiếu title/detail");
+  });
+  (d.changelog || []).forEach((c, i) => {
+    if(!c.date || !c.text) p.push("changelog #" + (i+1) + ": thiếu date/text");
+  });
+  return p;
+}
+
+/* ================= views ================= */
+const byId = id => (DATA.projects || []).find(x => x.id === id);
+const pname = id => { const x = byId(id); return x ? x.short : id; };
+
+function tabs(){
+  const items = [{ v:"home", label:"Tổng quan" },
+    ...(DATA.projects || []).map(p => ({ v:"p", id:p.id, label:p.short }))];
+  document.getElementById("navlinks").innerHTML = items.map(it =>
+    `<button class="tab" data-v="${esc(it.v)}" data-id="${esc(it.id || "")}">${esc(it.label)}</button>`
+  ).join("");
+}
+
+function viewHome(){
+  const ps = DATA.projects || [];
+  const running = ps.filter(x => x.statusKey === "run").length;
+  const done = ps.filter(x => x.statusKey === "done").length;
+  const alerts = DATA.tasks || [];
+  const avg = ps.length ? Math.round(ps.reduce((a,x) => a + (x.progress||0), 0) / ps.length) : 0;
+  const counts = {};
+  alerts.forEach(t => counts[t.type] = (counts[t.type]||0) + 1);
+  const countTxt = Object.keys(counts).map(k => counts[k] + " " + k.toLowerCase()).join(" · ");
+
+  const cards = ps.map(x => `
+    <button class="pcard" data-v="p" data-id="${esc(x.id)}" style="--tone:${esc(x.tone||"#5aa9ff")}">
+      <div class="pc-top">
+        <span class="pc-title">${esc(x.name)}</span>
+        <span class="pill ${esc(x.statusKey)}">${esc(x.status)}</span>
+      </div>
+      <p class="pc-goal">${esc(x.goal)}</p>
+      <div class="pc-prog">
+        <div class="bar" style="flex:1"><i style="width:${x.progress}%"></i></div>
+        <b>${x.progress}%</b>
+      </div>
+      <div class="chips">${(x.tools||[]).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+      ${x.warning
+        ? `<div class="flash"><span>⚠</span><span>${esc(x.warning)}</span></div>`
+        : `<div class="flash calm"><span>✓</span><span>Không có cảnh báo đang mở.</span></div>`}
+      <div class="pc-foot"><span>Cập nhật ${esc(x.updated)}</span><span class="go">Xem chi tiết →</span></div>
+    </button>`).join("");
+
+  const alertHtml = alerts.length ? alerts.map(t => `
+    <div class="alert" style="--tone:${TONE[t.type] || "#5aa9ff"}">
+      <span class="tag">${esc(t.type)}</span>
+      <div><div class="t">${esc(t.title)}</div>
+        <div class="d">${esc(pname(t.p))} · ${esc(t.detail)}</div></div>
+      <span class="due">${t.due === "—" || !t.due ? "chưa đặt hạn" : "hạn " + esc(t.due)}</span>
+    </div>`).join("") : `<div class="alert" style="--tone:#3ecf8e"><span class="tag">Trống</span><div><div class="t">Không có việc nào đang mở</div><div class="d">Mọi cảnh báo đã xử lý.</div></div><span class="due">—</span></div>`;
+
+  const log = (DATA.changelog || []).slice(0, 8).map(c => `
+    <div class="item"><span class="dt">${esc(c.date)}</span>
+      <span class="pj">${esc(c.p === "all" ? "Toàn bộ" : pname(c.p))}</span>
+      <span class="tx">${esc(c.text)}</span></div>`).join("");
+
+  return `
+  <div class="pagehead">
+    <h1>Tổng quan ${ps.length} dự án</h1>
+    <p>Bấm vào tab trên đầu trang hoặc vào thẻ dự án để xem chi tiết.</p>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><span class="k">Dự án</span><span class="v">${ps.length}</span><span class="s">${running} đang chạy · ${done} hoàn thành</span></div>
+    <div class="kpi"><span class="k">Tiến độ trung bình</span><span class="v">${avg}%</span><span class="s">tính trên ${ps.length} dự án</span></div>
+    <div class="kpi"><span class="k">Cảnh báo mở</span><span class="v" style="color:${alerts.length ? "var(--red)" : "var(--green)"}">${alerts.length}</span><span class="s">${esc(countTxt || "không có")}</span></div>
+    <div class="kpi"><span class="k">Đồng bộ</span><span class="v" style="font-size:19px">${esc(DATA.syncedAt || "—")}</span><span class="s">từ Notion</span></div>
+  </div>
+
+  <div class="sect"><h2>Ba dự án</h2><span class="hint">bấm thẻ để mở</span></div>
+  <div class="cards">${cards}</div>
+
+  <div class="sect"><h2>Cảnh báo &amp; việc cần chú ý</h2><span class="hint">${alerts.length} mục đang mở</span></div>
+  <div class="alerts">${alertHtml}</div>
+
+  <div class="howto">
+    <h2>Cho Claude tự cập nhật</h2>
+    <p>Toàn bộ nội dung trang này đọc từ <code>projects.json</code> nằm cùng thư mục. Claude sửa file đó là web đổi theo, không cần sờ vào HTML.</p>
+    <ol>
+      <li>Mở thư mục dự án, đọc <code>CLAUDE.md</code> (quy tắc + ý nghĩa từng trường).</li>
+      <li>Sửa <code>projects.json</code>: tiến độ, trạng thái, cảnh báo mới, việc cần làm.</li>
+      <li>Chạy <code>python3 build-and-check.py --build</code> — lệnh này kiểm tra dữ liệu rồi nhúng vào <code>project-hub.html</code>.</li>
+    </ol>
+    <div class="btnrow">
+      <button class="btn pri" id="btnExport">Tải projects.json hiện tại</button>
+      <button class="btn" id="btnCheck">Kiểm tra dữ liệu</button>
+    </div>
+  </div>
+
+  <div class="sect"><h2>Lịch sử cập nhật</h2><span class="hint">mới nhất ở trên</span></div>
+  <div class="log">${log || `<div class="item"><span class="dt">—</span><span class="pj">—</span><span class="tx">Chưa có ghi nhận.</span></div>`}</div>
+
+  <div class="foot">
+    Nguồn: Notion · <a href="${esc(DATA.notion?.projects || "#")}" target="_blank" rel="noopener">bảng Dự án</a> ·
+    <a href="${esc(DATA.notion?.tasks || "#")}" target="_blank" rel="noopener">bảng Việc cần chú ý</a> ·
+    <a href="${esc(DATA.notion?.hub || "#")}" target="_blank" rel="noopener">trang tổng quan</a>.
+    Bản chụp ${esc(DATA.syncedAt || "—")}.
+  </div>`;
+}
+
+function viewProject(id){
+  const x = byId(id);
+  if(!x) return viewHome();
+  const tasks = (DATA.tasks || []).filter(t => t.p === id);
+  const log = (DATA.changelog || []).filter(c => c.p === id || c.p === "all").slice(0, 6);
+
+  const taskHtml = tasks.length ? tasks.map(t => `
+    <div class="task">
+      <span class="ic" style="color:${TONE[t.type] || "#8cc4ff"}">${t.type === "Lỗi" ? "!" : t.type === "Rủi ro" ? "▲" : t.type === "Nhắc hạn" ? "◷" : "?"}</span>
+      <div><div class="tt">${esc(t.title)}</div>
+        <div class="td">${esc(t.detail)}${t.due && t.due !== "—" ? " · hạn " + esc(t.due) : ""}</div></div>
+    </div>`).join("") : `<div class="task"><div><div class="tt">Không có việc nào đang mở</div>
+      <div class="td">Dự án này chưa có cảnh báo.</div></div></div>`;
+
+  const agentHtml = (x.agents || []).map(a => `
+    <div class="agent">
+      <div class="ah"><span class="an">${esc(a.name)}</span>
+        <span class="st ${esc(a.state)}">${a.state === "on" ? "Đang chạy" : "Gợi ý"}</span></div>
+      <p>${esc(a.desc)}</p>
+    </div>`).join("");
+
+  return `
+  <button class="back" data-v="home">← Tất cả dự án</button>
+  <div class="dhead" style="--tone:${esc(x.tone || "#5aa9ff")}">
+    <h1>${esc(x.name)}</h1>
+    <div class="dmeta">
+      <span>Trạng thái: <b>${esc(x.status)}</b></span>
+      <span>Tiến độ: <b>${x.progress}%</b></span>
+      <span>Ưu tiên: <b>${esc(x.priority)}</b></span>
+      <span>Cập nhật: <b>${esc(x.updated)}</b></span>
+    </div>
+    <div class="bar" style="--tone:${esc(x.tone || "#5aa9ff")};margin-top:14px"><i style="width:${x.progress}%"></i></div>
+  </div>
+
+  <div class="grid2">
+    <div style="display:flex;flex-direction:column;gap:15px">
+      <div class="panel"><h3>Mục tiêu</h3><p>${esc(x.goal)}</p></div>
+      <div class="panel"><h3>Giai đoạn hiện tại</h3><p>${esc(x.phase)}</p></div>
+      ${x.warning ? `<div class="warnbox"><h3>Cảnh báo cần lưu ý</h3><ul><li>${esc(x.warning)}</li></ul></div>` : ""}
+      <div class="panel"><h3>Việc cần làm</h3><div class="tasks">${taskHtml}</div></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:15px">
+      <div class="panel"><h3>Thông tin</h3>
+        <div class="kv">
+          <div class="row"><span class="k">Bên liên quan</span><span class="v">${esc(x.owner)}</span></div>
+          <div class="row"><span class="k">Bắt đầu</span><span class="v">${esc(x.started || "—")}</span></div>
+          <div class="row"><span class="k">Hạn</span><span class="v">${esc(x.due || "—")}</span></div>
+          <div class="row"><span class="k">Cập nhật cuối</span><span class="v">${esc(x.updated)}</span></div>
+        </div>
+      </div>
+      <div class="panel"><h3>Tools đang dùng</h3>
+        <div class="chips">${(x.tools||[]).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>
+      <div class="panel"><h3>Ghi chú</h3><p style="font-size:12.5px;color:#b9c5d6">${esc(x.notes || "—")}</p></div>
+      ${log.length ? `<div class="panel"><h3>Lịch sử cập nhật</h3>
+        <div class="kv">${log.map(c => `<div class="row"><span class="k">${esc(c.date)}</span><span class="v" style="max-width:64%;font-size:11.5px">${esc(c.text)}</span></div>`).join("")}</div></div>` : ""}
+    </div>
+  </div>
+
+  <div class="sect"><h2>Agent hữu ích cho dự án này</h2><span class="hint">gợi ý — bật khi bạn đồng ý</span></div>
+  <div class="agents">${agentHtml}</div>
+
+  <div class="foot">Nguồn: Notion · <a href="${esc(DATA.notion?.projects || "#")}" target="_blank" rel="noopener">bảng Dự án</a> · bản chụp ${esc(DATA.syncedAt || "—")}.</div>`;
+}
+
+/* ================= router (JS state, không phụ thuộc hash) ================= */
+let PAGE = { v: "home", id: null };
+
+function render(){
+  const app = document.getElementById("app");
+  const issues = validate(DATA);
+  const banner = issues.length ? `<div class="errbox"><b>Dữ liệu có ${issues.length} lỗi — sửa trong projects.json</b>
+    <ul>${issues.slice(0, 8).map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>` : "";
+  tabs();
+  app.innerHTML = banner + (PAGE.v === "p" ? viewProject(PAGE.id) : viewHome());
+  document.querySelectorAll(".tab").forEach(b => {
+    b.classList.toggle("active", (PAGE.v === "home" && b.dataset.v === "home") ||
+      (PAGE.v === "p" && b.dataset.v === "p" && b.dataset.id === PAGE.id));
+  });
+  document.getElementById("stampTxt").textContent = "Đồng bộ " + (DATA.syncedAt || "—");
+  bind();
+  window.scrollTo({ top: 0, behavior: "instant" in document.body.style ? "instant" : "auto" });
+}
+
+function go(v, id){
+  PAGE = { v, id: id || null };
+  render();
+  try { history.replaceState(null, "", v === "p" ? "#/p/" + id : "#/"); } catch(e) {}
+}
+
+function bind(){
+  document.querySelectorAll("[data-v]").forEach(el => {
+    el.onclick = () => go(el.dataset.v, el.dataset.id);
+  });
+  const ex = document.getElementById("btnExport");
+  if(ex) ex.onclick = () => {
+    const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "projects.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  const ck = document.getElementById("btnCheck");
+  if(ck) ck.onclick = () => {
+    const issues = validate(DATA);
+    alert(issues.length ? "Có " + issues.length + " lỗi:\n\n" + issues.join("\n") :
+      "Dữ liệu hợp lệ: " + DATA.projects.length + " dự án, " + (DATA.tasks||[]).length + " việc cần chú ý.");
+  };
+}
+
+/* mở link dạng #/p/bot (nếu có) */
+(function initRoute(){
+  const h = (location.hash || "").replace(/^#\/?/, "");
+  if(h.startsWith("p/")) { const id = h.slice(2); if(id) PAGE = { v:"p", id }; }
+})();
+
+window.addEventListener("hashchange", () => {
+  const h = (location.hash || "").replace(/^#\/?/, "");
+  const next = h.startsWith("p/") ? { v:"p", id:h.slice(2) } : { v:"home", id:null };
+  if(next.v !== PAGE.v || next.id !== PAGE.id){ PAGE = next; render(); }
+});
+
+/* nếu được host qua http(s): đọc projects.json để luôn mới; lỗi thì dùng dữ liệu nhúng */
+(async function liveData(){
+  if(location.protocol === "file:") return render();
+  try{
+    const r = await fetch("projects.json", { cache: "no-store" });
+    if(r.ok){
+      const j = await r.json();
+      if(j && Array.isArray(j.projects) && j.projects.length) DATA = j;
+    }
+  }catch(e){ /* giữ dữ liệu nhúng */ }
+  render();
+})();
+</script>
+</body>
+</html>
