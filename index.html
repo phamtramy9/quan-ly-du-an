@@ -512,7 +512,7 @@ function viewHome(){
     <ol>
       <li>Mở thư mục dự án, đọc <code>CLAUDE.md</code> (quy tắc + ý nghĩa từng trường).</li>
       <li>Sửa <code>projects.json</code>: tiến độ, trạng thái, cảnh báo mới, việc cần làm.</li>
-      <li>Chạy <code>python3 build-and-check.py --build</code> — lệnh này kiểm tra dữ liệu rồi nhúng vào <code>project-hub.html</code>.</li>
+      <li>Chạy <code>python3 build-and-check.py --build</code> — lệnh này kiểm tra dữ liệu rồi nhúng vào <code>index.html</code>.</li>
     </ol>
     <div class="btnrow">
       <button class="btn pri" id="btnExport">Tải projects.json hiện tại</button>
@@ -654,17 +654,20 @@ window.addEventListener("hashchange", () => {
   if(next.v !== PAGE.v || next.id !== PAGE.id){ PAGE = next; render(); }
 });
 
-/* nếu được host qua http(s): đọc projects.json để luôn mới; lỗi thì dùng dữ liệu nhúng */
+/* vẽ ngay bằng dữ liệu nhúng, rồi nếu host qua http(s) thì nạp projects.json để luôn mới */
+render();
+
 (async function liveData(){
-  if(location.protocol === "file:") return render();
+  if(location.protocol === "file:") return;
   try{
-    const r = await fetch("projects.json", { cache: "no-store" });
-    if(r.ok){
-      const j = await r.json();
-      if(j && Array.isArray(j.projects) && j.projects.length) DATA = j;
+    const r = await fetch("projects.json?a=" + Date.now());
+    if(!r.ok) return;
+    const j = await r.json();
+    if(j && Array.isArray(j.projects) && j.projects.length && JSON.stringify(j) !== JSON.stringify(DATA)){
+      DATA = j;
+      render();
     }
   }catch(e){ /* giữ dữ liệu nhúng */ }
-  render();
 })();
 </script>
 </body>
