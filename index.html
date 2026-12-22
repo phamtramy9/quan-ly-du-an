@@ -833,9 +833,17 @@ function ensureMermaid(){
         fontFamily: "Be Vietnam Pro, sans-serif",
         themeVariables: {
           background: "#fffaf7", primaryColor: "#fff1ec", primaryTextColor: "#4a3530", primaryBorderColor: "#e95d7c",
-          lineColor: "#e3bfc8", secondaryColor: "#eef2fb", tertiaryColor: "#fdf0d8",
+          lineColor: "#b9657d", secondaryColor: "#eef2fb", tertiaryColor: "#fdf0d8",
           fontFamily: "Be Vietnam Pro, sans-serif", clusterBkg: "#fdf3ee", clusterBorder: "#f0c37e"
         } });
+      const mmStyle = document.createElement("style");
+      mmStyle.textContent = `
+        #modalBody .edgePath .path, #modalBody .flowchart-link{stroke:#b9657d !important;stroke-width:1.6px !important}
+        #modalBody .arrowheadPath, #modalBody marker path{fill:#b9657d !important;stroke:#b9657d !important}
+        #modalBody .edgeLabel{color:#6b514a}
+        #modalBody .edgeLabel .label, #modalBody .edgeLabel rect{background-color:#fffaf7 !important;fill:#fffaf7 !important}
+      `;
+      document.head.appendChild(mmStyle);
       resolve(window.mermaid);
     };
     s.onerror = () => reject(new Error("không tải được thư viện vẽ sơ đồ"));
