@@ -153,6 +153,64 @@ nav.links::-webkit-scrollbar{display:none}
   border:1px solid var(--line);background:var(--card2);color:#c8d2e0}
 .btn:hover{border-color:#3a4658;color:#fff}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:#12151b}
+.minibtn{appearance:none;font-family:inherit;font-size:10.5px;font-weight:600;padding:5px 9px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card2);color:var(--muted);white-space:nowrap}
+.minibtn:hover{color:#fff;border-color:#3a4658}
+
+/* ---------- kpi task badges ---------- */
+.tbadges{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.tbadge{font-size:9.5px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap;
+  background:color-mix(in srgb, var(--tone) 16%, transparent);color:var(--tone)}
+.tbadge.zero{opacity:.32}
+
+/* ---------- filter bar ---------- */
+.filterbar{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.fbtn{appearance:none;font-family:inherit;font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted);transition:.15s}
+.fbtn:hover{color:var(--txt);border-color:#3a4658}
+.fbtn.active{background:var(--accent);border-color:var(--accent);color:#12151b}
+
+/* ---------- changelog timeline ---------- */
+.tl{position:relative;padding-left:22px;margin-bottom:26px}
+.tl:before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:1px;background:var(--line)}
+.tl-item{position:relative;padding-bottom:16px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-22px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--blue)}
+.tl-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px}
+.tl-date{color:var(--dim);font-weight:600}
+.tl-proj{color:var(--accent2);font-weight:600}
+.tl-text{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:3px}
+
+/* ---------- quick links ---------- */
+.linkrow{display:flex;flex-direction:column;gap:7px}
+.linkbtn{display:flex;align-items:center;gap:7px;font-size:12px;color:#c8d2e0;background:var(--card2);
+  border:1px solid var(--line);border-radius:9px;padding:8px 11px;transition:.15s}
+.linkbtn:hover{color:#fff;border-color:#3a4658;background:#1f2530}
+.linkbtn span.arr{margin-left:auto;color:var(--dim)}
+
+/* ---------- diagram modal ---------- */
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,9,12,.72);backdrop-filter:blur(3px);z-index:200;
+  display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-backdrop[hidden]{display:none}
+.modal{width:100%;max-width:760px;max-height:88vh;background:var(--bg2);border:1px solid var(--line);border-radius:16px;
+  display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.modal-tabs{display:flex;gap:6px}
+.mtab{appearance:none;font-family:inherit;font-size:12px;font-weight:600;padding:7px 13px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.mtab.active{background:var(--accent);border-color:var(--accent);color:#12151b}
+.modal-close{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--muted);width:30px;height:30px;
+  border-radius:8px;cursor:pointer;font-size:14px;line-height:1}
+.modal-close:hover{color:#fff;border-color:#3a4658}
+.modal-body{padding:18px;overflow:auto;flex:1 1 auto}
+.mmdwrap{display:flex;justify-content:center;min-height:120px;align-items:center;font-size:12.5px;color:var(--muted)}
+.mmdwrap svg{max-width:100%;height:auto}
+.sumcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.sumcard:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--tone)}
+.sc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.sc-name{font-size:15.5px;font-weight:700}
+.sc-owner{font-size:11.5px;color:var(--dim);margin-top:2px}
+.sc-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--dim)}
 
 .foot{margin-top:34px;border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:var(--dim);line-height:1.8}
 
@@ -185,6 +243,19 @@ nav.links::-webkit-scrollbar{display:none}
 
 <main class="wrap" id="app"></main>
 
+<div class="modal-backdrop" id="diagramModal" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-tabs">
+        <button class="mtab active" data-tab="flow">Sơ đồ quy trình</button>
+        <button class="mtab" data-tab="card">Thẻ tóm tắt</button>
+      </div>
+      <button class="modal-close" id="modalClose" aria-label="Đóng">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
 <!-- ============================================================
      DỮ LIỆU — nguồn chuẩn là projects.json
      Script này được build-and-check.py chèn từ projects.json.
@@ -216,13 +287,16 @@ nav.links::-webkit-scrollbar{display:none}
         "Meta",
         "Lark Base"
       ],
+      "links": {
+        "Lark Base — log tin nhắn": "https://bingxuevietnam.sg.larksuite.com/base/EaB8bAaTHaPQpbslICMl2MYzgdd?table=tblMmHbQMwBRpqlS&view=vewtBCxItQ"
+      },
       "owner": "Bingxue (100 cửa hàng)",
       "priority": "Trung bình",
       "started": "—",
       "due": "—",
       "updated": "21/12/2026",
-      "warning": "Chưa có giám sát lỗi tự động: nếu bot trả lời sai hoặc ngừng chạy thì chưa có cảnh báo.",
-      "notes": "Bot chạy trên Meta (Messenger), automation bằng n8n, record lưu vào Lark Base, phần logic viết với Claude. Chi tiết hơn sẽ bổ sung sau.",
+      "warning": "Facebook chưa duyệt Advanced Access cho quyền pages_messaging: bot KHÔNG gửi được tin cho khách thật (không phải admin/tester) ở toàn bộ hơn 100 cửa hàng cho tới khi App Review xong — đây là rủi ro nghiêm trọng nhất hiện tại. Ngoài ra vẫn chưa có giám sát lỗi tự động khi bot trả lời sai hoặc ngừng chạy.",
+      "notes": "Bot chạy trên Meta (Messenger), automation bằng n8n, record lưu vào Lark Base, phần logic viết với Claude. Chi tiết hơn sẽ bổ sung sau. Cập nhật 21/12: đã soát lại toàn bộ cửa hàng trong Business Portfolio (102 page), chuyển phần lớn từ token Lam/Sếp sang System User, dọn cấu hình rác. Sửa 3 lỗi: thiếu tên khách hàng do race condition khi tạo hội thoại mới (thêm chờ ngắn trước khi lấy tên); tin báo Zalo/Lark nhóm Phản ánh lấy nhầm từ khóa kích hoạt thay vì nội dung thật khách nhắn (đã ưu tiên lấy tin nhắn sau); bot bắt nhầm từ khóa Đặt hàng/Menu khi đang xử lý Phản ánh (đã sửa để giữ nguyên Phản ánh). Còn 6 cửa hàng chưa gửi được qua hệ thống chung: Lan Chi & Danko City Thái Nguyên đã chuyển tạm sang token cá nhân (cần theo dõi hạn token ~60-90 ngày); Hồ Xuân Hương Sầm Sơn thiếu quyền admin; Go Thăng Long, An Dương & Vũ Yên Hải Phòng không còn quản lý nên tạm bỏ qua. Nút thắt lớn nhất vẫn là Meta App Review (pages_messaging Advanced Access) — còn thiếu video screencast để nộp.",
       "agents": [
         {
           "name": "Giám sát hội thoại",
@@ -238,6 +312,16 @@ nav.links::-webkit-scrollbar{display:none}
           "name": "Kiểm tra câu trả lời mẫu",
           "state": "sug",
           "desc": "Lấy ngẫu nhiên 20 hội thoại/tuần để rà xem bot trả lời có đúng chính sách không."
+        },
+        {
+          "name": "Theo dõi trạng thái App Review",
+          "state": "sug",
+          "desc": "Kiểm tra định kỳ trạng thái duyệt pages_messaging Advanced Access trên Meta for Developers, báo ngay khi được duyệt hoặc bị từ chối."
+        },
+        {
+          "name": "Rà soát quyền cửa hàng mới",
+          "state": "sug",
+          "desc": "Khi có cửa hàng Bingxue mới, tự kiểm tra đã được thêm vào Business Portfolio và cấp quyền System User chưa, báo nếu thiếu."
         }
       ]
     },
@@ -250,7 +334,7 @@ nav.links::-webkit-scrollbar{display:none}
       "statusKey": "run",
       "progress": 90,
       "goal": "Skill tra cứu văn bản pháp luật thuế Việt Nam, đã đóng gói và gửi cho nhân viên công ty sử dụng.",
-      "phase": "Đã bàn giao cho nhân viên, đang chờ phản hồi và chỉnh sửa",
+      "phase": "Đã gửi pilot cho nhóm Kế toán, đang chờ phản hồi và chỉnh sửa",
       "tools": [
         "Dola"
       ],
@@ -259,8 +343,8 @@ nav.links::-webkit-scrollbar{display:none}
       "started": "—",
       "due": "—",
       "updated": "21/12/2026",
-      "warning": "Chưa có kênh thu phản hồi từ nhân viên, và chưa có lịch rà soát văn bản luật mới — skill có thể lỗi thời mà không biết.",
-      "notes": "Chỉ làm việc trên Dola, không dùng nền tảng khác. Đang chờ phản hồi thực tế sau 1 tuần sử dụng để chốt phiên bản.",
+      "warning": "Chưa tạo nhóm chat Lark để Kế toán báo lỗi, và chưa có lịch rà soát văn bản luật mới — skill có thể lỗi thời mà không biết.",
+      "notes": "Chỉ làm việc trên Dola, không dùng nền tảng khác. Đã gửi pilot cho nhóm Kế toán; kênh báo lỗi đã chọn là nhóm chat Lark (chưa tạo). Đang chờ phản hồi thực tế sau 1 tuần sử dụng để chốt phiên bản.",
       "agents": [
         {
           "name": "Rà soát văn bản mới",
@@ -330,6 +414,14 @@ nav.links::-webkit-scrollbar{display:none}
       "p": "bot",
       "type": "Lỗi",
       "level": "Cao",
+      "title": "Hoàn tất Meta App Review cho pages_messaging (Advanced Access)",
+      "detail": "Thiếu Advanced Access nên bot không gửi được tin cho khách thật (không phải admin/tester) ở toàn bộ cửa hàng — ảnh hưởng mọi cửa hàng, không chỉ cửa hàng cụ thể. Cần quay video screencast minh hoạ use-case rồi nộp lại App Review.",
+      "due": "—"
+    },
+    {
+      "p": "bot",
+      "type": "Lỗi",
+      "level": "Cao",
       "title": "Thêm giám sát lỗi cho bot 100 cửa hàng",
       "detail": "Hiện không có cảnh báo khi bot trả lời sai hoặc dừng. Cần log lỗi + ngưỡng báo động (ví dụ >5% tin nhắn không trả lời được trong 1 giờ).",
       "due": "28/12/2026"
@@ -339,7 +431,7 @@ nav.links::-webkit-scrollbar{display:none}
       "type": "Nhắc hạn",
       "level": "Trung bình",
       "title": "Thu phản hồi nhân viên sau 1 tuần dùng skill thuế",
-      "detail": "Form 3 câu: trả lời có đúng không, có dễ dùng không, cần thêm gì.",
+      "detail": "Kênh đã chọn: nhóm chat Lark của Kế toán (chưa tạo). Tạo nhóm và ghim mẫu báo lỗi trước khi thu phản hồi: trả lời có đúng không, có dễ dùng không, cần thêm gì.",
       "due": "29/12/2026"
     },
     {
@@ -368,6 +460,21 @@ nav.links::-webkit-scrollbar{display:none}
     }
   ],
   "changelog": [
+    {
+      "date": "21/12/2026",
+      "p": "bot",
+      "text": "Chuyển phần lớn cửa hàng sang System User, dọn cấu hình rác; sửa 3 lỗi (thiếu tên khách, báo Zalo nhầm nội dung Phản ánh, bot bắt nhầm Đặt hàng/Menu khi đang Phản ánh)."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "bot",
+      "text": "Lan Chi & Danko City Thái Nguyên chuyển sang token cá nhân tạm thời; xác nhận nút thắt chính vẫn là Facebook chưa duyệt Advanced Access cho pages_messaging."
+    },
+    {
+      "date": "21/12/2026",
+      "p": "tax",
+      "text": "Cập nhật: đã gửi pilot cho nhóm Kế toán; kênh báo lỗi chọn nhóm chat Lark, chưa tạo."
+    },
     {
       "date": "21/12/2026",
       "p": "bot",
@@ -403,6 +510,9 @@ let DATA = (() => {
   try { return JSON.parse(document.getElementById("hub-data").textContent); }
   catch(e){ return { projects: [], tasks: [], changelog: [], syncedAt: "—", notion: {} }; }
 })();
+
+let ALERT_FILTER = "all";
+let currentDiagramProj = null;
 
 /* ================= validation ================= */
 function validate(d){
@@ -450,6 +560,21 @@ function tabs(){
   ).join("");
 }
 
+function renderAlertsList(){
+  const all = DATA.tasks || [];
+  const alerts = ALERT_FILTER === "all" ? all : all.filter(t => t.type === ALERT_FILTER);
+  if(!alerts.length){
+    return `<div class="alerts"><div class="alert" style="--tone:#3ecf8e"><span class="tag">Trống</span><div><div class="t">${all.length ? "Không có việc thuộc loại này" : "Không có việc nào đang mở"}</div><div class="d">${all.length ? "Thử bộ lọc khác." : "Mọi cảnh báo đã xử lý."}</div></div><span class="due">—</span></div></div>`;
+  }
+  return `<div class="alerts">${alerts.map(t => `
+    <div class="alert" style="--tone:${TONE[t.type] || "#5aa9ff"}">
+      <span class="tag">${esc(t.type)}</span>
+      <div><div class="t">${esc(t.title)}</div>
+        <div class="d">${esc(pname(t.p))} · ${esc(t.detail)}</div></div>
+      <span class="due">${t.due === "—" || !t.due ? "chưa đặt hạn" : "hạn " + esc(t.due)}</span>
+    </div>`).join("")}</div>`;
+}
+
 function viewHome(){
   const ps = DATA.projects || [];
   const running = ps.filter(x => x.statusKey === "run").length;
@@ -458,38 +583,43 @@ function viewHome(){
   const avg = ps.length ? Math.round(ps.reduce((a,x) => a + (x.progress||0), 0) / ps.length) : 0;
   const counts = {};
   alerts.forEach(t => counts[t.type] = (counts[t.type]||0) + 1);
-  const countTxt = Object.keys(counts).map(k => counts[k] + " " + k.toLowerCase()).join(" · ");
+  const tbadgeHtml = Object.keys(TONE).map(k => {
+    const c = counts[k] || 0;
+    return `<span class="tbadge${c ? "" : " zero"}" style="--tone:${TONE[k]}">${esc(k)} ${c}</span>`;
+  }).join("");
 
   const cards = ps.map(x => `
-    <button class="pcard" data-v="p" data-id="${esc(x.id)}" style="--tone:${esc(x.tone||"#5aa9ff")}">
-      <div class="pc-top">
-        <span class="pc-title">${esc(x.name)}</span>
-        <span class="pill ${esc(x.statusKey)}">${esc(x.status)}</span>
+    <div class="pcard" style="--tone:${esc(x.tone||"#5aa9ff")}">
+      <div class="pcard-hit" data-v="p" data-id="${esc(x.id)}" style="cursor:pointer;display:flex;flex-direction:column;gap:11px">
+        <div class="pc-top">
+          <span class="pc-title">${esc(x.name)}</span>
+          <span class="pill ${esc(x.statusKey)}">${esc(x.status)}</span>
+        </div>
+        <p class="pc-goal">${esc(x.goal)}</p>
+        <div class="pc-prog">
+          <div class="bar" style="flex:1"><i style="width:${x.progress}%"></i></div>
+          <b>${x.progress}%</b>
+        </div>
+        <div class="chips">${(x.tools||[]).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+        ${x.warning
+          ? `<div class="flash"><span>⚠</span><span>${esc(x.warning)}</span></div>`
+          : `<div class="flash calm"><span>✓</span><span>Không có cảnh báo đang mở.</span></div>`}
       </div>
-      <p class="pc-goal">${esc(x.goal)}</p>
-      <div class="pc-prog">
-        <div class="bar" style="flex:1"><i style="width:${x.progress}%"></i></div>
-        <b>${x.progress}%</b>
+      <div class="pc-foot">
+        <span>Cập nhật ${esc(x.updated)}</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="minibtn diagbtn" data-diag="${esc(x.id)}">Sơ đồ</button>
+          <span class="go" data-v="p" data-id="${esc(x.id)}" style="cursor:pointer">Xem chi tiết →</span>
+        </div>
       </div>
-      <div class="chips">${(x.tools||[]).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
-      ${x.warning
-        ? `<div class="flash"><span>⚠</span><span>${esc(x.warning)}</span></div>`
-        : `<div class="flash calm"><span>✓</span><span>Không có cảnh báo đang mở.</span></div>`}
-      <div class="pc-foot"><span>Cập nhật ${esc(x.updated)}</span><span class="go">Xem chi tiết →</span></div>
-    </button>`).join("");
+    </div>`).join("");
 
-  const alertHtml = alerts.length ? alerts.map(t => `
-    <div class="alert" style="--tone:${TONE[t.type] || "#5aa9ff"}">
-      <span class="tag">${esc(t.type)}</span>
-      <div><div class="t">${esc(t.title)}</div>
-        <div class="d">${esc(pname(t.p))} · ${esc(t.detail)}</div></div>
-      <span class="due">${t.due === "—" || !t.due ? "chưa đặt hạn" : "hạn " + esc(t.due)}</span>
-    </div>`).join("") : `<div class="alert" style="--tone:#3ecf8e"><span class="tag">Trống</span><div><div class="t">Không có việc nào đang mở</div><div class="d">Mọi cảnh báo đã xử lý.</div></div><span class="due">—</span></div>`;
-
-  const log = (DATA.changelog || []).slice(0, 8).map(c => `
-    <div class="item"><span class="dt">${esc(c.date)}</span>
-      <span class="pj">${esc(c.p === "all" ? "Toàn bộ" : pname(c.p))}</span>
-      <span class="tx">${esc(c.text)}</span></div>`).join("");
+  const log = (DATA.changelog || []).slice(0, 8);
+  const logHtml = log.length ? `<div class="tl">${log.map(c => `
+    <div class="tl-item"><span class="tl-dot"></span>
+      <div class="tl-head"><span class="tl-date">${esc(c.date)}</span><span class="tl-proj">${esc(c.p === "all" ? "Toàn bộ" : pname(c.p))}</span></div>
+      <div class="tl-text">${esc(c.text)}</div>
+    </div>`).join("")}</div>` : `<div class="tl"><div class="tl-item"><span class="tl-dot"></span><div class="tl-text">Chưa có ghi nhận.</div></div></div>`;
 
   return `
   <div class="pagehead">
@@ -500,7 +630,7 @@ function viewHome(){
   <div class="kpis">
     <div class="kpi"><span class="k">Dự án</span><span class="v">${ps.length}</span><span class="s">${running} đang chạy · ${done} hoàn thành</span></div>
     <div class="kpi"><span class="k">Tiến độ trung bình</span><span class="v">${avg}%</span><span class="s">tính trên ${ps.length} dự án</span></div>
-    <div class="kpi"><span class="k">Cảnh báo mở</span><span class="v" style="color:${alerts.length ? "var(--red)" : "var(--green)"}">${alerts.length}</span><span class="s">${esc(countTxt || "không có")}</span></div>
+    <div class="kpi"><span class="k">Cảnh báo mở</span><span class="v" style="color:${alerts.length ? "var(--red)" : "var(--green)"}">${alerts.length}</span><div class="tbadges">${tbadgeHtml}</div></div>
     <div class="kpi"><span class="k">Đồng bộ</span><span class="v" style="font-size:19px">${esc(DATA.syncedAt || "—")}</span><span class="s">từ Notion</span></div>
   </div>
 
@@ -508,7 +638,11 @@ function viewHome(){
   <div class="cards">${cards}</div>
 
   <div class="sect"><h2>Cảnh báo &amp; việc cần chú ý</h2><span class="hint">${alerts.length} mục đang mở</span></div>
-  <div class="alerts">${alertHtml}</div>
+  <div class="filterbar" id="filterbar">
+    <button class="fbtn${ALERT_FILTER==="all"?" active":""}" data-ft="all">Tất cả (${alerts.length})</button>
+    ${Object.keys(TONE).map(k => `<button class="fbtn${ALERT_FILTER===k?" active":""}" data-ft="${esc(k)}">${esc(k)} (${counts[k]||0})</button>`).join("")}
+  </div>
+  <div id="alertsWrap">${renderAlertsList()}</div>
 
   <div class="howto">
     <h2>Cho Claude tự cập nhật</h2>
@@ -525,7 +659,7 @@ function viewHome(){
   </div>
 
   <div class="sect"><h2>Lịch sử cập nhật</h2><span class="hint">mới nhất ở trên</span></div>
-  <div class="log">${log || `<div class="item"><span class="dt">—</span><span class="pj">—</span><span class="tx">Chưa có ghi nhận.</span></div>`}</div>
+  ${logHtml}
 
   <div class="foot">
     Nguồn: Notion · <a href="${esc(DATA.notion?.projects || "#")}" target="_blank" rel="noopener">bảng Dự án</a> ·
@@ -557,7 +691,10 @@ function viewProject(id){
     </div>`).join("");
 
   return `
-  <button class="back" data-v="home">← Tất cả dự án</button>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <button class="back" data-v="home">← Tất cả dự án</button>
+    <button class="minibtn diagbtn" data-diag="${esc(x.id)}" style="margin-top:20px">Tạo sơ đồ dự án</button>
+  </div>
   <div class="dhead" style="--tone:${esc(x.tone || "#5aa9ff")}">
     <h1>${esc(x.name)}</h1>
     <div class="dmeta">
@@ -588,6 +725,8 @@ function viewProject(id){
       </div>
       <div class="panel"><h3>Tools đang dùng</h3>
         <div class="chips">${(x.tools||[]).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>
+      ${x.links && Object.keys(x.links).length ? `<div class="panel"><h3>Liên kết nhanh</h3>
+        <div class="linkrow">${Object.entries(x.links).map(([label,url]) => `<a class="linkbtn" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)}<span class="arr">↗</span></a>`).join("")}</div></div>` : ""}
       <div class="panel"><h3>Ghi chú</h3><p style="font-size:12.5px;color:#b9c5d6">${esc(x.notes || "—")}</p></div>
       ${log.length ? `<div class="panel"><h3>Lịch sử cập nhật</h3>
         <div class="kv">${log.map(c => `<div class="row"><span class="k">${esc(c.date)}</span><span class="v" style="max-width:64%;font-size:11.5px">${esc(c.text)}</span></div>`).join("")}</div></div>` : ""}
@@ -598,6 +737,118 @@ function viewProject(id){
   <div class="agents">${agentHtml}</div>
 
   <div class="foot">Nguồn: Notion · <a href="${esc(DATA.notion?.projects || "#")}" target="_blank" rel="noopener">bảng Dự án</a> · bản chụp ${esc(DATA.syncedAt || "—")}.</div>`;
+}
+
+/* ================= sơ đồ dự án (flowchart + thẻ tóm tắt) ================= */
+function mmEsc(s){
+  return String(s ?? "").replace(/"/g, "'").replace(/[\n\r]+/g, " ").trim().slice(0, 110);
+}
+
+function buildMermaid(p){
+  const lines = ["flowchart LR"];
+  lines.push(`S(["${mmEsc(p.short)}"]) --> G["🎯 ${mmEsc(p.goal)}"]`);
+  const tools = (p.tools && p.tools.length) ? p.tools : ["—"];
+  let prev = "G";
+  tools.forEach((t, i) => {
+    const node = "T" + i;
+    lines.push(`${prev} --> ${node}["${mmEsc(t)}"]`);
+    prev = node;
+  });
+  lines.push(`${prev} --> PH{{"${mmEsc(p.phase)}"}}`);
+  const on = (p.agents || []).filter(a => a.state === "on");
+  const sug = (p.agents || []).filter(a => a.state === "sug");
+  if(on.length || sug.length){
+    lines.push(`subgraph AG["Hoạt động liên quan"]`);
+    on.forEach((a, i) => lines.push(`AO${i}["✔ ${mmEsc(a.name)}"]`));
+    sug.forEach((a, i) => lines.push(`AS${i}["+ ${mmEsc(a.name)} (gợi ý)"]`));
+    lines.push("end");
+    lines.push(`PH --> AG`);
+  }
+  if(p.warning) lines.push(`PH -.-> W{{"⚠ ${mmEsc(p.warning)}"}}`);
+  lines.push(`classDef warn fill:#2a1518,stroke:#ff5f6d,color:#ffc9cd;`);
+  if(p.warning) lines.push(`class W warn`);
+  return lines.join("\n");
+}
+
+function buildSummaryCardHtml(p){
+  const tasks = (DATA.tasks || []).filter(t => t.p === p.id);
+  const taskHtml = tasks.length ? tasks.map(t => `
+    <div class="task">
+      <span class="ic" style="color:${TONE[t.type] || "#8cc4ff"}">${t.type === "Lỗi" ? "!" : t.type === "Rủi ro" ? "▲" : t.type === "Nhắc hạn" ? "◷" : "?"}</span>
+      <div><div class="tt">${esc(t.title)}</div>
+        <div class="td">${esc(t.detail)}${t.due && t.due !== "—" ? " · hạn " + esc(t.due) : ""}</div></div>
+    </div>`).join("") : `<div class="task"><div><div class="tt">Không có việc nào đang mở</div></div></div>`;
+
+  return `
+  <div class="sumcard" style="--tone:${esc(p.tone || "#5aa9ff")}">
+    <div class="sc-top">
+      <div><div class="sc-name">${esc(p.name)}</div><div class="sc-owner">${esc(p.owner)}</div></div>
+      <span class="pill ${esc(p.statusKey)}">${esc(p.status)}</span>
+    </div>
+    <div class="pc-prog" style="margin:12px 0 10px">
+      <div class="bar" style="flex:1"><i style="width:${p.progress}%"></i></div><b>${p.progress}%</b>
+    </div>
+    <p class="pc-goal">${esc(p.goal)}</p>
+    <p class="pc-goal" style="color:#8995a8">${esc(p.phase)}</p>
+    <div class="chips">${(p.tools||[]).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>
+    ${p.warning ? `<div class="flash" style="margin-top:10px"><span>⚠</span><span>${esc(p.warning)}</span></div>` : ""}
+    <div class="panel" style="margin-top:12px;padding:14px"><h3>Việc đang mở (${tasks.length})</h3>
+      <div class="tasks">${taskHtml}</div></div>
+    <div class="sc-foot">Cập nhật ${esc(p.updated)} · Đồng bộ ${esc(DATA.syncedAt || "—")}</div>
+  </div>`;
+}
+
+function ensureMermaid(){
+  if(window.mermaid) return Promise.resolve(window.mermaid);
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js";
+    s.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, theme: "dark", securityLevel: "loose",
+        fontFamily: "Be Vietnam Pro, sans-serif" });
+      resolve(window.mermaid);
+    };
+    s.onerror = () => reject(new Error("không tải được thư viện vẽ sơ đồ"));
+    document.head.appendChild(s);
+  });
+}
+
+async function renderDiagramTab(tab){
+  const body = document.getElementById("modalBody");
+  const p = currentDiagramProj;
+  if(!p || !body) return;
+  if(tab === "card"){
+    body.innerHTML = buildSummaryCardHtml(p);
+    return;
+  }
+  body.innerHTML = `<div class="mmdwrap" id="mmdwrap">Đang vẽ sơ đồ…</div>`;
+  try{
+    const mer = await ensureMermaid();
+    const code = buildMermaid(p);
+    const { svg } = await mer.render("mmd-" + p.id + "-" + Date.now(), code);
+    const wrap = document.getElementById("mmdwrap");
+    if(wrap) wrap.innerHTML = svg;
+  }catch(e){
+    const wrap = document.getElementById("mmdwrap");
+    if(wrap) wrap.innerHTML = `<p style="color:var(--red);font-size:12.5px">Không vẽ được sơ đồ (${esc(e.message || e)}).</p>`;
+  }
+}
+
+function openDiagram(id, tab){
+  const p = byId(id);
+  if(!p) return;
+  currentDiagramProj = p;
+  const modal = document.getElementById("diagramModal");
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+  document.querySelectorAll(".mtab").forEach(b => b.classList.toggle("active", b.dataset.tab === (tab || "flow")));
+  renderDiagramTab(tab || "flow");
+}
+
+function closeDiagram(){
+  const modal = document.getElementById("diagramModal");
+  if(modal) modal.hidden = true;
+  document.body.style.overflow = "";
 }
 
 /* ================= router (JS state, không phụ thuộc hash) ================= */
@@ -644,6 +895,32 @@ function bind(){
     alert(issues.length ? "Có " + issues.length + " lỗi:\n\n" + issues.join("\n") :
       "Dữ liệu hợp lệ: " + DATA.projects.length + " dự án, " + (DATA.tasks||[]).length + " việc cần chú ý.");
   };
+
+  document.querySelectorAll(".diagbtn").forEach(b => {
+    b.onclick = (e) => { e.stopPropagation(); openDiagram(b.dataset.diag, "flow"); };
+  });
+
+  document.querySelectorAll(".fbtn").forEach(b => {
+    b.onclick = () => {
+      ALERT_FILTER = b.dataset.ft;
+      document.querySelectorAll(".fbtn").forEach(x => x.classList.toggle("active", x.dataset.ft === ALERT_FILTER));
+      const wrap = document.getElementById("alertsWrap");
+      if(wrap) wrap.innerHTML = renderAlertsList();
+    };
+  });
+
+  document.querySelectorAll(".mtab").forEach(b => {
+    b.onclick = () => {
+      document.querySelectorAll(".mtab").forEach(x => x.classList.toggle("active", x === b));
+      renderDiagramTab(b.dataset.tab);
+    };
+  });
+
+  const mc = document.getElementById("modalClose");
+  if(mc) mc.onclick = closeDiagram;
+  const backdrop = document.getElementById("diagramModal");
+  if(backdrop) backdrop.onclick = (e) => { if(e.target === backdrop) closeDiagram(); };
+  document.onkeydown = (e) => { if(e.key === "Escape") closeDiagram(); };
 }
 
 /* mở link dạng #/p/bot (nếu có) */
