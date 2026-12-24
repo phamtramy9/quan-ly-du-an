@@ -1,5 +1,5 @@
 {
-  "syncedAt": "21/12/2026",
+  "syncedAt": "24/12/2026",
   "notion": {
     "projects": "https://app.notion.com/p/43df787fe08981e3a8d9f732e013079c",
     "tasks": "https://app.notion.com/p/43df787fe089813ca4c3c147adcd81a7",
@@ -11,11 +11,11 @@
       "name": "Bot trả lời tự động — 100 cửa hàng Bingxue",
       "short": "Bot 100 CH",
       "tone": "#3ecf8e",
-      "status": "Hoàn thành",
-      "statusKey": "done",
-      "progress": 100,
+      "status": "Có lỗi",
+      "statusKey": "wait",
+      "progress": 90,
       "goal": "Tự động quản lý và trả lời tin nhắn cho 100 cửa hàng Bingxue, giảm thời gian phản hồi khách và giảm việc thủ công cho cửa hàng.",
-      "phase": "Đã xong phần xây dựng, đang chạy thật trên 100 cửa hàng",
+      "phase": "Xây dựng xong, chạy thật trên 100 cửa hàng nhưng chưa gửi được tin cho khách thật vì thiếu Advanced Access pages_messaging",
       "tools": [
         "Claude",
         "n8n",
@@ -29,7 +29,7 @@
       "priority": "Trung bình",
       "started": "—",
       "due": "—",
-      "updated": "21/12/2026",
+      "updated": "24/12/2026",
       "warning": "Facebook chưa duyệt Advanced Access cho quyền pages_messaging: bot KHÔNG gửi được tin cho khách thật (không phải admin/tester) ở toàn bộ hơn 100 cửa hàng cho tới khi App Review xong — đây là rủi ro nghiêm trọng nhất hiện tại. Ngoài ra vẫn chưa có giám sát lỗi tự động khi bot trả lời sai hoặc ngừng chạy.",
       "notes": "Bot chạy trên Meta (Messenger), automation bằng n8n, record lưu vào Lark Base, phần logic viết với Claude. Chi tiết hơn sẽ bổ sung sau. Cập nhật 21/12: đã soát lại toàn bộ cửa hàng trong Business Portfolio (102 page), chuyển phần lớn từ token Lam/Sếp sang System User, dọn cấu hình rác. Sửa 3 lỗi: thiếu tên khách hàng do race condition khi tạo hội thoại mới (thêm chờ ngắn trước khi lấy tên); tin báo Zalo/Lark nhóm Phản ánh lấy nhầm từ khóa kích hoạt thay vì nội dung thật khách nhắn (đã ưu tiên lấy tin nhắn sau); bot bắt nhầm từ khóa Đặt hàng/Menu khi đang xử lý Phản ánh (đã sửa để giữ nguyên Phản ánh). Còn 6 cửa hàng chưa gửi được qua hệ thống chung: Lan Chi & Danko City Thái Nguyên đã chuyển tạm sang token cá nhân (cần theo dõi hạn token ~60-90 ngày); Hồ Xuân Hương Sầm Sơn thiếu quyền admin; Go Thăng Long, An Dương & Vũ Yên Hải Phòng không còn quản lý nên tạm bỏ qua. Nút thắt lớn nhất vẫn là Meta App Review (pages_messaging Advanced Access) — còn thiếu video screencast để nộp.",
       "agents": [
@@ -117,8 +117,8 @@
       "priority": "Cao",
       "started": "—",
       "due": "—",
-      "updated": "21/12/2026",
-      "warning": "3 điểm: (1) bảng Trend mới có 1 dòng, chưa có quy trình duyệt; (2) lịch chạy chưa có bước quét trend/meme; (3) Threads bị chặn đăng nhập nên không quét được.",
+      "updated": "24/12/2026",
+      "warning": "3 điểm: (1) bảng Trend nội dung MXH đã có 3 dòng nhưng chưa có quy trình duyệt; (2) lịch chạy chưa có phần quét trend/meme; (3) Threads bị chặn đăng nhập nên không quét được nguồn này.",
       "notes": "Đã sửa 21/12: dòng Yi He Tang trước đó lấy sai tài khoản cửa hàng, đã thay bằng video chính chủ.",
       "agents": [
         {
@@ -195,6 +195,16 @@
     }
   ],
   "changelog": [
+    {
+      "date": "24/12/2026",
+      "p": "bot",
+      "text": "Hạ tiến độ 100% → 90%, trạng thái “Có lỗi”: đang vướng Advanced Access pages_messaging, bot chưa gửi được tin cho khách thật."
+    },
+    {
+      "date": "24/12/2026",
+      "p": "mkt",
+      "text": "Sửa cảnh báo Trend: bảng đã có 3 dòng (trước ghi 1 dòng), vẫn chưa có quy trình duyệt."
+    },
     {
       "date": "21/12/2026",
       "p": "bot",
